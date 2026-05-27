@@ -36,6 +36,23 @@ test('interaction layer keeps websocket protocol and adds local preview feedback
   assert.match(js, /class\s+WebSocketManager/);
 });
 
+test('deployment honors platform port and provides container config', () => {
+  const server = read('server.js');
+  const dockerfile = read('Dockerfile');
+  const dockerignore = read('.dockerignore');
+
+  assert.match(server, /process\.env\.PORT/);
+  assert.match(server, /Number\(process\.env\.PORT\)\s*\|\|\s*3000/);
+  assert.doesNotMatch(server, /const\s+PORT\s*=\s*3000/);
+  assert.match(dockerfile, /FROM\s+node:22/);
+  assert.match(dockerfile, /ENV\s+NODE_ENV=production/);
+  assert.match(dockerfile, /ENV\s+PORT=8080/);
+  assert.match(dockerfile, /EXPOSE\s+8080/);
+  assert.match(dockerfile, /npm\s+ci/);
+  assert.match(dockerignore, /node_modules/);
+  assert.match(dockerignore, /database\.sqlite/);
+});
+
 
 test('three.js flame stage is present and wired for spline-inspired interaction', () => {
   const html = read('public/index.html');

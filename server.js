@@ -151,11 +151,11 @@ app.get('/export', (req, res) => {
 // =========================================
 // 5. 启动服务器监听
 // =========================================
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 server.listen(PORT, '0.0.0.0', () => {
     console.log(`=========================================`);
     console.log(`🔥 文字火焰全息交互服务器 (带数据库版) 已启动`);
-    console.log(`👉 手机扫码地址: http://192.168.177.3:${PORT}`);
+    console.log(`👉 服务监听端口: ${PORT}`);
     console.log(`👉 展后导出报表: http://localhost:${PORT}/export`);
     console.log(`=========================================`);
 });
