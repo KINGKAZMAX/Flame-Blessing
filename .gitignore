@@ -1,0 +1,13 @@
+node_modules/
+npm-debug.log*
+.DS_Store
+*.xlsx
+*.sqlite
+*.sqlite-*
+database.sqlite
+.env
+.env.*
+docs/*.png
+docs/*.jpg
+docs/*.jpeg
+_sources/

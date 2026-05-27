@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" preserveAspectRatio="none">
+  <defs>
+    <filter id="paperNoise" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" seed="19"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.18"/>
+      </feComponentTransfer>
+    </filter>
+    <linearGradient id="paperTone" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f7edd0"/>
+      <stop offset="0.48" stop-color="#ecddba"/>
+      <stop offset="1" stop-color="#d9c59a"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="360" fill="url(#paperTone)"/>
+  <rect width="720" height="360" fill="#5d3b16" opacity="0.22" filter="url(#paperNoise)"/>
+  <g stroke="#9f1117" fill="none">
+    <rect x="30" y="28" width="660" height="304" stroke-width="3.4" opacity="0.92"/>
+    <path d="M56 28v304M116 28v304M176 28v304M236 28v304M296 28v304M356 28v304M416 28v304M476 28v304M536 28v304M596 28v304M656 28v304" stroke-width="1.15" opacity="0.52"/>
+    <path d="M42 28v304M678 28v304" stroke-width="0.9" opacity="0.32"/>
+  </g>
+  <g fill="#5c321a" opacity="0.14">
+    <circle cx="104" cy="74" r="2.4"/>
+    <circle cx="620" cy="310" r="1.8"/>
+    <circle cx="385" cy="96" r="1.2"/>
+    <path d="M510 250c24-8 42-4 60-10" stroke="#5c321a" stroke-width="1" fill="none" opacity="0.2"/>
+    <path d="M174 176c14 3 27 1 39-5" stroke="#5c321a" stroke-width="1" fill="none" opacity="0.16"/>
+  </g>
+</svg>
